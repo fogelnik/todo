@@ -1,0 +1,52 @@
+.field{
+     position: relative;
+
+    &:has(.field__input:not(:placeholder-shown)) .field__label{
+    /*  так я обращаюсь к  field__label только тогда, когда placeholder на поле ввода не должен отображатся */
+        scale: 0.7;
+        translate: -1.75em -2.6em;
+        color: var(--color-black);
+    }
+}
+.field__label {
+    position: absolute;
+    top: 50%;
+    left: 17px;
+    color: var(--color-gray-3);
+    translate: 0 -50%;
+}
+
+.field__input{
+    --fieldInputPaddingX: 16px;
+    --fialdSearchInputIconSize: 16px;
+
+    width: 100%;
+    height: var(--input-height);
+    padding-inline:  var(--fieldInputPaddingX);
+    background-color: transparent;
+    border: var(--border);
+    border-radius: var(--border-radius);
+
+    &:hover,
+    &:focus{
+        color: var(--color-dark-2);
+    }
+
+    &:focus{
+        background-color: var(--color-gray-1);
+        outline: none;
+    }
+
+    &[type="search"]{
+        &:placeholder-shown{
+        /*    когда placeholder на поле ввода потенциально должен отображаться, то на поле ввода со значением search нужно отобразить иконку лупы и зарезервировать под нее пространство */
+            padding-right: calc(
+            var(--fieldInputPaddingX) * 2 + var(--fialdSearchInputIconSize)
+            );
+            background-image: url("../../icons/icon-search_black.svg");
+            background-position: calc(100% - var(--fieldInputPaddingX)) 50%;
+            background-size: var(--fialdSearchInputIconSize);
+            background-repeat: no-repeat;
+        }
+    }
+}
