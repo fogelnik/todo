@@ -12,7 +12,8 @@ class Todo {
         itemCheckbox: '[data-js-todo-item-checkbox]',
         itemLabel: '[data-js-todo-item-label]',
         itemDeleteButton: '[data-js-todo-item-delete-button]',
-        emptyMessage: '[data-js-todo-empty-message]'
+        emptyMessage: '[data-js-todo-empty-message]',
+        itemEditButton: '[data-js-todo-item-edit-button]'
     }
 
     stateClasses = {
@@ -80,7 +81,7 @@ class Todo {
 
         const items = this.state.filteredItems ?? this.state.items
 
-        this.listElement.innerHTML = items.map(({id, title, isChecked}) => `
+        this.listElement.innerHTML = items.map(({id, title, isChecked, createdAt}) => `
             <li class="todo__item todo-item" data-js-todo-item>
                 <input
                         class="todo-item__checkbox"
@@ -96,6 +97,24 @@ class Todo {
                 >
                     ${title}
                 </label>
+                <div class="todo__time">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="#999" stroke-width="2" fill="none"/>
+                        <line x1="12" y1="6" x2="12" y2="12" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="12" y1="12" x2="16" y2="14" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>${createdAt}</span> 
+                </div>
+<!--                <button class="todo-item__edit-button"-->
+<!--                        type="button"-->
+<!--                        title="Edit"-->
+<!--                        aria-label="Edit"-->
+<!--                        data-js-todo-item-edit-button-->
+<!--                >-->
+<!--                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">-->
+<!--                         <path d="M3 17.25V21h3.75l11-11.03-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" fill="#000"/>-->
+<!--                    </svg>-->
+<!--                </button>-->
                 <button
                         class="todo-item__delete-button"
                         type="button"
@@ -115,8 +134,8 @@ class Todo {
 
 
         this.emptyMessageElement.textContent =
-            isEmptyFilteredItems ? 'Tasks not found'
-                : isEmptyItems ? 'There are no tasks yet'
+            isEmptyFilteredItems ? 'Задачи не найдены'
+                : isEmptyItems ? 'Задач пока нет'
                 : ''
     }
 
@@ -125,6 +144,7 @@ class Todo {
             id: crypto?.randomUUID() ?? Date.now().toString(),
             title,
             isChecked: false,
+            createdAt: new Date().toLocaleTimeString([],{ hour: '2-digit', minute: '2-digit' }),
         })
         this.saveItemsToLocalStorage()
         this.render()
@@ -180,8 +200,6 @@ class Todo {
 
     onSearchTaskFormSubmit = (event) => {
         event.preventDefault()
-
-
     }
 
     onTaskInputChange = ({target}) => {

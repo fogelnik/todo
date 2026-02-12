@@ -106,5 +106,57 @@
     *{
         pointer-events: none;
     }
+}
 
+.todo__time{
+    font-size: 0.75em;
+    color: var(--color-dark-2);
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    & svg{
+        width: 14px;
+        height: 14px;
+        fill: var(--color-gray-1);
+    }
+}
+
+.todo-item__edit-button {
+    flex-shrink: 0;
+    /*flex-shrink: 0; указан для того, что бы если в блоке много текста, чтобы она не изменила свою ширину*/
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    padding: 0;
+    color: var(--color-gray-4);
+    /*    благодаря стилям svg в файле normalize.css внутреннсти svg подхватят указанный цвет текста у род элемента*/
+    background-color: transparent;
+    border: none;
+    border-radius: inherit;
+    /*border-radius: inherit; значени позволяет получить унаследовать данные родителя*/
+
+
+    & svg{
+        width: 18px;
+        height: 18px;
+        fill: var(--color-gray-1);
+    }
+
+    &:hover{
+        color: var(--color-white);
+        background-color: var(--color-dark-1);
+    }
+
+    &:active{
+        scale: 1.05;
+    }
+
+    *{
+        pointer-events: none;
+    }
 }
